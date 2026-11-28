@@ -17,11 +17,6 @@
 ; FF$ = "\n\n"
 ; RT$ = ( null === localStorage )
 ;
-; STR$ =( o )=> String( o || "" ).trim()
-;
-; str = ( window.str ? str : STR$ )
-; str.opt =( s, t="?" ) => ( str( s ) || str( t ) || "?" )
-;
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -36,10 +31,12 @@ function store() {
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 function tips( o, title ) {
+	const str =( o )=> String( o || "" ).trim();
+	const str_opt =( s, t="?" ) => ( str( s ) || str( t ) || "?" );
     try {
         const ops = ( tips );
         const s = ops . identify( o );
-        const t = ( str . opt( title , s ) );
+        const t = ( str_opt( title , s ) );
         const m = mem( o );
         m . unshift( tips . bracket( t ) + LF$ );
         window . alert( m . join( LF$ ) );
@@ -202,6 +199,11 @@ function init_basics( ops ) {
 ; ops = ( ops || OwlBasics )
 ;
 
+if ( ops . init$ ) { return; }
+
+const str =( o )=> String( o || "" ).trim();
+const str_opt =( s, t="?" ) => ( str( s ) || str( t ) || "?" );
+
 const _pass = {
   p : "https://nyteowldave.github.io"
 , s : "owl"
@@ -217,8 +219,17 @@ const _pass = {
     return ( [ p, s, k ] . join( "/" ) );
 };
 
+function _suggest( s ) {
+	const ce = gid( "footer_input" );
+	if ( ce ) {
+		ce . value = str( s );
+	} else {
+		alert( s );
+	}
+}
+
 ; ( ops ) . pass        = ( _pass       )
-; ( ops ) . str_opt     = ( str.opt     )
+; ( ops ) . str_opt     = ( str_opt     )
 ; ( ops ) . store       = ( store       )
 ; ( ops ) . tips        = ( tips        )
 ; ( ops ) . report      = ( report      )
@@ -229,6 +240,9 @@ const _pass = {
 ; ( ops ) . scoobie     = ( scoobie     )
 ; ( ops ) . expected    = ( expected    )
 ; ( ops ) . bummer      = ( bummer      )
+; ( ops ) . suggest     = ( _suggest    )
+
+; ops . init$ = ( true )
 
 initialized( "Owl Basics" )
 
