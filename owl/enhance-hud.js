@@ -126,21 +126,33 @@ if ( "function" === typeof add_hud_button ) {
 ;
 ; console . info( "Invoked : enhance_hud()" )
 ;
+
 }
 
-setTimeout(
-  ( e ) => {
-     if ( "undefined" !== typeof window.hud ) {
-        enhance_hud();
-     } else {
-        console . warn ( "Unable to detect HUD Editor" );
-     }
-  }
-, 777
-);
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+enhance_hud.timed = function() {
+
+    setTimeout(
+        ( e ) => {
+            if ( "undefined" !== typeof window.hud ) {
+                enhance_hud();
+            } else {
+                console . warn ( "Unable to detect HUD Editor" );
+                console . info ( "Is the editor installed?" );
+            }
+        }
+        , 777
+    );
+
+}
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ;
 ; console . info( "Loaded : enhance-hud.js" )
-; console . info( "REMINDER : Call enhance_hud()" )
+; console . info( "REMINDER : Call enhance_hud() or enhance_hud.timed()" )
 ;
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
