@@ -1,0 +1,281 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<style type="text/css">
+@import url("http://nyteowldave.github.io/owl/owl.css");
+
+.description { text-align : center; }
+</style>
+<meta name="generator" content="ReText 7.2.3">
+<title>rodriguez-mtx</title>
+<style type="text/css">
+</style>
+</head>
+<body>
+<style>
+@import url("http://dave-tower/arwen/theme/arwen.css");
+</style>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<h3> NCS Tutorials </h3>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<h1>Rodriguez Rotation Matrix</h1>
+<hr>
+<h2>AI Overview</h2>
+<p>To rotate a 3D point or vector by angle ⁠(right-handed rule)
+around an arbitrary unit axis⁠ passing through the origin,
+use Rodrigues' rotation formula in matrix form:</p>
+<hr>
+<pre><code>R( U, t ) = I + sin( t )*K + ( 1-cos( t ) ) * K^2
+</code></pre>
+<hr>
+<h3>Where</h3>
+<ul>
+<li>t is the Angle of Rotation</li>
+<li>U is the Axis Unit Vector</li>
+<li>I is the⁠ identity matrix</li>
+<li>K⁠ is the cross-product matrix u</li>
+<li>K is skew-symmetric</li>
+</ul>
+<hr>
+<h2>Matrix K</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>-Uz</td>
+<td>Uy</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Uz</td>
+<td>0</td>
+<td>-Ux</td>
+</tr>
+<tr>
+<td>3</td>
+<td>-Uy</td>
+<td>Ux</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Step 1 ~ Normalize the Axis U</h1>
+<p>If your axis vector⁠ is not unit length, divide by its magnitude
+before building.</p>
+<hr>
+<h1>Step 2 ~ Expanded⁠ Matrix Form</h1>
+<div center>
+ <img id="rodriguez" />
+</div>
+
+<hr>
+<h1>Step 3 ~ Axis Not Passing Through the Origin</h1>
+<hr>
+<p>If the rotation axis passes through some point P, rather than
+the origin, combine translation and rotation using⁠ homogeneous
+matrices.</p>
+<hr>
+<ul>
+<li>Translate point P to the origin</li>
+<li>Apply the rotation (Matrix U)</li>
+<li>Translate back to P</li>
+</ul>
+<hr>
+<h1>Column Vectors</h1>
+<hr>
+<p>For column vectors⁠, the combined transform is:</p>
+<div center>
+ <img id="rodriguez-2" />
+</div>
+
+<hr>
+<h1>Example Code</h1>
+<hr>
+<pre><code class="language-javascript">
+/**
+ * Computes a 3x3 rotation matrix around an arbitrary 3D axis.
+ *
+ * @param {number[]} axis - [x, y, z] direction vector of the rotation axis.
+ * @param {number} angleRad - Right-handed rotation angle in radians.
+ * @returns {number[][]} 3x3 rotation matrix in row-major order.
+ */
+function createRotationMatrix(axis, angleRad) {
+  const [vx, vy, vz] = axis;
+  const len = Math.hypot(vx, vy, vz);
+
+  if (len === 0) {
+    throw new Error(&quot;Rotation axis cannot be the zero vector.&quot;);
+  }
+
+  // Normalize axis to unit vector u
+  const ux = vx / len;
+  const uy = vy / len;
+  const uz = vz / len;
+
+  const c = Math.cos(angleRad);
+  const s = Math.sin(angleRad);
+  const t = 1 - c;
+
+  return [
+    [t * ux * ux + c,      t * ux * uy - s * uz, t * ux * uz + s * uy],
+    [t * ux * uy + s * uz, t * uy * uy + c,      t * uy * uz - s * ux],
+    [t * ux * uz - s * uy, t * uy * uz + s * ux, t * uz * uz + c     ]
+  ];
+}
+
+/**
+ * Multiplies a 3x3 matrix by a 3D vector.
+ *
+ * @param {number[][]} m - 3x3 matrix in row-major order.
+ * @param {number[]} vec - [x, y, z] vector or point.
+ * @returns {number[]} Transformed [x, y, z] vector.
+ */
+function multiplyMatrixVector(m, vec) {
+  const [x, y, z] = vec;
+  return [
+    m[0][0] * x + m[0][1] * y + m[0][2] * z,
+    m[1][0] * x + m[1][1] * y + m[1][2] * z,
+    m[2][0] * x + m[2][1] * y + m[2][2] * z
+  ];
+}
+
+</code></pre>
+<hr>
+<h2>Test Code</h2>
+<pre><code class="language-javascript">
+function testRodriquezMatrix() {
+
+    const axis  = [ 0, 1, 0 ];
+    const angle = Math.PI / 2; // 90 degrees
+    const point = [ -1, 3, 5 ];
+
+    const rotMatrix = createRotationMatrix( axis, angle );
+    const rotatedPoint = multiplyMatrixVector(
+        rotMatrix, point
+    );
+
+    console.log( rotatedPoint );
+
+}
+
+</code></pre>
+<hr>
+<h1>Further Research</h1>
+<hr>
+<p>For a full lecture walkthrough of the axis-alignment and
+translation steps, see the <strong>Brain Voyager</strong> article named
+<strong>Rotation about an Arbitrary Axis</strong>.</p>
+<hr>
+<blockquote>
+<p><a href="https://www.brainvoyager.com/bv/doc/UsersGuide/CoordsAndTransforms/SpatialTransformationMatrices.html">Brain Voyager</a></p>
+</blockquote>
+<hr>
+<h1>Related Links</h1>
+<blockquote>
+<p><a href="http://dave-tower/rtj/rt-tutorials.html">NCS Tutorials</a>
+<a href="http://dave-tower/app/morpheus/notes/math/xform/rodriguez-mtx.html">Tower Edition</a>
+<a href="./rotate-3d.html">Rotation in 3D</a>
+<a href="./hybrid-3d-matrix.html">Hybrid 3D Matrix</a></p>
+</blockquote>
+<hr>
+<script>
+; mem =( o )=> Object.keys( o || window ).sort()
+; iwm = mem()
+</script>
+
+<script>
+; doc = ( document )
+; doc . title = ( "Arbitrary Rotation Matrix" )
+</script>
+
+<script>
+; psk =( a, b, c )=> ( [ a, b, c ].join( "/" ) )
+; ksp =( a, b, c )=> psk( c, b, a );
+</script>
+
+<script>
+; nop =( o )=>( o )
+; str =( s )=> String( s || "" ).trim()
+; arr = Array.from( o || [] )
+</script>
+
+<script>
+; elx =( t )=> ( doc . createElement ( t ) )
+; gid =( i )=> ( doc . getElementById( i ) )
+</script>
+
+<script>
+; gad =( o )=> ( o instanceof HTMLElement )
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<script>
+function main( event ) {
+    try {
+        figure( "rodriguez", "rodriguez.png" );
+        figure( "rodriguez-2", "rodriguez-2.png" );
+    } catch ( e ) {
+        alert ( e );
+        throw ( e );
+    }
+}
+</script>
+
+<script>
+addEventListener( "load", main );
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<script>
+function stropt( s, t="?" ) {
+    s = str( s );
+    if ( s ) { return ( s ); }
+    t = str( t );
+    return ( t || "?" );
+}
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<script>
+function figure( id, k, s, p ) {
+    let img;
+    if ( gad( id ) ) {
+        img = ( id );
+    } else {
+        img = gid( id );
+    }
+    if (! img ) {
+        throw new Error( "Expected IMG or ID" );
+    }
+    p = stropt( p , "http://dave-tower"    );
+    s = stropt( s , "app/morpheus/art/png" );
+    k = stropt( k , "favicon.png"          );
+    const u = [ p, s, k ].join( "/" );
+    img . src = ( u );
+}
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+</body>
+</html>

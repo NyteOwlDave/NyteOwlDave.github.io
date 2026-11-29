@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<style type="text/css">
+@import url("http://nyteowldave.github.io/owl/owl.css");
+
+.description { text-align : center; }
+</style>
+<meta name="generator" content="ReText 7.2.3">
+<title>hybrid-3d-matrix</title>
+<style type="text/css">
+</style>
+</head>
+<body>
+<style>
+@import url("http://dave-tower/arwen/theme/arwen.css");
+</style>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<h3> 3D Graphics Series </h3>
+
+<hr>
+<h1>Hybrid 3D Matrix</h1>
+<hr>
+<h2>Identity Matrix</h2>
+<hr>
+<pre>
+
+function MtxIdentity() {
+    const t = [ 0, 0, 0 ];
+    const m = [
+      [ 1, 0, 0 ]
+      [ 0, 1, 0 ]
+      [ 0, 0, 1 ]
+    ];
+    return { m, t };
+}
+
+</pre>
+
+<hr>
+<h2>Matrix Copy</h2>
+<hr>
+<pre>
+
+function MtxMul( mtx_in, mtx_out ) {
+    int i, j;
+    for( i = 0; i < 3; i += 1 ) {
+        for( j = 0; j < 3; j += 1 ) {
+            mtx_out . m[ i ][ j ] = (
+                mtx_in . m[ i ][ j ]
+            )
+        }
+        mtx_out . t[ i ] = mtx_in . t[ i ];
+    }
+}
+</pre>
+
+<hr>
+<h2>Matrix Multiply</h2>
+<hr>
+<pre>
+
+function MtxMul( mtx1, mtx2, mtx_out ) {
+    int i, j, m = [[],[],[]], t=[];
+    for( i = 0; i < 3; i += 1 ) {
+        for( j = 0; j < 3; j += 1 ) {
+            m[ i ][ j ] = (
+                  ( mtx1 . m[ 0 ][ j ] * mtx2 . m[ i ][ 0 ] )
+                + ( mtx1 . m[ 1 ][ j ] * mtx2 . m[ i ][ 1 ] )
+                + ( mtx1 . m[ 2 ][ j ] * mtx2 . m[ i ][ 2 ] )
+            );
+        }
+        t[ i ] = (
+              ( mtx1 . t[ 0 ] * mtx2 . m[ i ][ 0 ] )
+            + ( mtx1 . t[ 1 ] * mtx2 . m[ i ][ 1 ] )
+            + ( mtx1 . t[ 2 ] * mtx2 . m[ i ][ 2 ] )
+            + ( mtx2 . t[ i ] )
+        );
+    }
+    MtxCopy( { m, t }, mtx_out );
+}
+
+</pre>
+
+<hr>
+<h1>Related Links</h1>
+<blockquote>
+<p><a href="http://dave-tower/rtj/rt-tutorials.html">NCS Tutorials</a>
+<a href="http://dave-tower/app/morpheus/notes/math/xform/hybrid-3d-matrix.html">Tower Edition</a>
+<a href="./rotate-3d.html">Rotation in 3D</a>
+<a href="./rodriguez-mtx.html">Rodriquez Matrix</a></p>
+</blockquote>
+<hr>
+<script>
+; doc = ( document )
+; doc . title = "Hybrid 3D Matrix";
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+</body>
+</html>
