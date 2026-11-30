@@ -155,7 +155,7 @@ function multiplyMatrixVector(m, vec) {
 
 ```javascript
 
-function testRodriquezMatrix() {
+function testRodriguezMatrix() {
 
 	const axis  = [ 0, 1, 0 ];
 	const angle = Math.PI / 2; // 90 degrees
