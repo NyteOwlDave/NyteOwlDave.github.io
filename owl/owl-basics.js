@@ -17,6 +17,8 @@
 ; FF$ = "\n\n"
 ; RT$ = ( null === localStorage )
 ;
+; str_opt =( s, t="?" ) => ( str( s ) || str( t ) || "?" )
+;
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -31,8 +33,6 @@ function store() {
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 function tips( o, title ) {
-	const str =( o )=> String( o || "" ).trim();
-	const str_opt =( s, t="?" ) => ( str( s ) || str( t ) || "?" );
     try {
         const ops = ( tips );
         const s = ops . identify( o );
@@ -149,7 +149,7 @@ function scoobie( a, b, c, d ) {
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 function expected( s ) {
-    s = str.opt( s );
+    s = str_opt( s );
     throw new Error( "Expected : " + s );
 }
 
@@ -174,14 +174,14 @@ function initialized( s ) {
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 function incomplete( s ) {
-    s = str.opt( s );
+    s = str_opt( s );
     report( "Incomplete : " + s );
 };
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 function reminder( s ) {
-    s = str.opt( s );
+    s = str_opt( s );
     console . info( "REMINDER : " + s );
 };
 
