@@ -95,6 +95,7 @@ App . state = {
 App.init = function() {
     init_basics();
     install( 'hud' );
+    install( 'hud-button' );
     enhance_hud.timed();
 };
 
