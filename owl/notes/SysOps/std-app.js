@@ -93,6 +93,9 @@ App . state = {
 };
 
 App.init = function() {
+    if ( "function" !== typeof message ) {
+        message = ( window.say || console.log );
+    }
     init_basics();
     install( 'hud' );
     install( 'hud-button' );

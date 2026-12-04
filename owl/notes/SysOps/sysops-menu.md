@@ -24,12 +24,24 @@
 
 ----------------------------------------------------------------
 
-# Assets
+# Download
 
 ----------------------------------------------------------------
 
-- [x] ~ [std-app.js](./std-app.css)
-- [x] ~ [std-theme.js](./std-theme.css)
+<div center>
+ <img id="dist_icon" onclick="do_download(event)" src="./dist/dist.png" />
+</div>
+
+----------------------------------------------------------------
+
+> Click the Icon to visit the Download Page. Or copy the address
+> and paste into your browser's address bar.
+
+----------------------------------------------------------------
+
+<div center>
+  <input wide value="https://nyteowldave.github.io/owl/notes/SysOps/dist/" />
+</div>
 
 ----------------------------------------------------------------
 
@@ -44,3 +56,13 @@
 
 <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`-->
 
+<script>
+function do_download( event ) {
+    const url = "./dist/download.html";
+    const a = doc . createElement( "A" );
+    a . href = ( url );
+    a . click();
+}
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`-->
