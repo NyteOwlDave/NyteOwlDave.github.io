@@ -29,6 +29,28 @@
 
 ----------------------------------------------------------------
 
+# ༺ ( IMPORTANT! ) ༻
+----------------------------------------------------------------
+
+There's a new tool named `JDM` that used icons for Download
+Links.
+
+Need to use that as a template for improving this page!
+
+----------------------------------------------------------------
+
+- `JDM` := __Jarvis Download Manager__
+
+----------------------------------------------------------------
+
+## ༺ ( ADDENDUM ) ༻
+
+----------------------------------------------------------------
+
+Look for `JDM` in the __Jarvis Toolkit__ for __NCS Apps__.
+
+----------------------------------------------------------------
+
 <script>
 ; mem =( o )=> Object.keys( o ).sort()
 ; iwm = mem()

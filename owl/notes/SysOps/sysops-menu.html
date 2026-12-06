@@ -34,12 +34,22 @@
 <li>Setup Samba for Ubuntu</li>
 </ul>
 <hr>
-<h1>Assets</h1>
+<h1>Download</h1>
 <hr>
-<ul>
-<li>[x] ~ <a href="./std-app.css">std-app.js</a></li>
-<li>[x] ~ <a href="./std-theme.css">std-theme.js</a></li>
-</ul>
+<div center>
+ <img id="dist_icon" onclick="do_download(event)" src="./dist/dist.png" />
+</div>
+
+<hr>
+<blockquote>
+<p>Click the Icon to visit the Download Page. Or copy the address
+and paste into your browser's address bar.</p>
+</blockquote>
+<hr>
+<div center>
+  <input wide value="https://nyteowldave.github.io/owl/notes/SysOps/dist/" />
+</div>
+
 <hr>
 <script>
 ; doc = ( document )
@@ -49,6 +59,17 @@
 <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`-->
 
 <script src="std-app.js"></script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`-->
+
+<script>
+function do_download( event ) {
+    const url = "./dist/download.html";
+    const a = doc . createElement( "A" );
+    a . href = ( url );
+    a . click();
+}
+</script>
 
 <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`-->
 
