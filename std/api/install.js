@@ -10,15 +10,25 @@
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 function install( package ) {
-    const ops = install;
-    const packages = ops.packages;
+    const ops = ( install );
+    const key = String( package || "" ).trim();
+    if (! key ) {
+        throw new Error( "Expected : Package Key" );
+    }
+    let se;
+    if ( se = ops . locate( key ) ) {
+        console . debug( "Already Installed : " + key );
+        return ( se ); 
+    }
+    const packages = ( ops . packages );
     const u = (
-        packages[ package ] || packages[ "?" ]
+        packages[ key ] || packages[ "?" ]
     );
-    const doc = document;
-    const se = doc.createElement( "SCRIPT" );
+    const doc = ( document );
+    se  = doc . createElement( "SCRIPT" );
+    se  . package = ( key );
     doc . body . appendChild( se );
-    se . src = ( u );
+    se  . src = ( u );
     const msg = ( `Installing package "${package}"` );
     ops . message( msg );
     if ( "hud" === package ) {
@@ -43,6 +53,7 @@ install.packages = {
 , "jeannie"       : "https://nyteowldave.github.io/std/api/installer/jeannie-installer.js"
 , "links-table"   : "https://nyteowldave.github.io/std/api/installer/links-table-installer.js"
 , "links-table-2" : "https://nyteowldave.github.io/std/api/installer/links-table-2-installer.js"
+, "flash-gadget"  : "https://nyteowldave.github.io/std/api/installer/flash-gadget-installer.js"
 };
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -114,6 +125,56 @@ install.indicator = function() {
     }
     return;
 }
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+install.locate = function( package, confirm ) {
+    const ops = ( install );
+    const m = ( ops.removable );
+    const w = ( se )=> ( package === se.package );
+    const v = ( m . filter( w ) );
+    if ( confirm ) {
+        if ( v ) {
+            console . info( "Package Installed : " + package );
+            return ( true );
+        } else {
+            console . info( "Package NOT Installed : " + package );
+            return ( false );
+        }
+    }
+    return ( v[ 0 ] );
+};
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+install.removable = function( show ) {
+    const m = all( "SCRIPT" );
+    const w =( se )=> ( "string" === typeof se.package );
+    const v = ( m . filter( w ) );
+    if ( show ) {
+        const t = "Installed Packages";
+        const key =( se )=> ( se . package );
+        const keys = ( m . map( key ) );
+        keys . unshift( `〖 ${t} 〗\n` );
+        window . alert( keys . join( "\n" ) );
+    } else {
+        return ( v );
+    }
+};
+
+install.remove = function( package ) {
+    const ops = ( install );
+    const se = ( ops . locate( package ) );
+    if ( se ) {
+        se . remove();
+        console . debug( "Removed Package : " + package );
+        return ( true );
+    } else {
+        se . remove();
+        console . debug( "Missing Package : " + package );
+        return ( false );
+    }
+};
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

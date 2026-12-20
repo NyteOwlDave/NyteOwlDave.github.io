@@ -1,0 +1,26 @@
+/*
+    Owl Gem Collection
+    flash-gadget.css
+    flash-gadget.js
+*/
+
+:root {
+    --flash-version : "1.0";
+}
+
+@keyframes flasher {
+    from {
+        opacity   : 0.2;
+        transform : scale( 0.5 );
+    }
+    to {
+        opacity   : 1.0;
+        transform : scale( 1.0 );
+    }
+}
+
+.flashing {
+    display   : inline-block;
+    animation : linear 0.82s flasher forwards;
+}
+
