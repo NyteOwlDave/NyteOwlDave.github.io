@@ -22,8 +22,8 @@ function flash_gadget( ge ) {
         const ge = ( ops . target );
         if ( ge instanceof HTMLElement ) {
             ge . classList . remove( "flashing" );
+            note( "Gadget Flash Finished");
         }
-        note( "Gadget Flash Finished");
     }
     function start( ge ) {
         stop();
