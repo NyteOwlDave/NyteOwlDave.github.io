@@ -130,7 +130,7 @@ install.indicator = function() {
 
 install.locate = function( package, confirm ) {
     const ops = ( install );
-    const m = ( ops.removable );
+    const m = ( ops.removable() );
     const w = ( se )=> ( package === se.package );
     const v = ( m . filter( w ) );
     if ( confirm ) {
