@@ -20,7 +20,9 @@ function flash_gadget( ge ) {
             ops . id = ( null );
         }
         const ge = ( ops . target );
-        ge . classList . remove( "flashing" );
+        if ( ge instanceof HTMLElement ) {
+            ge . classList . remove( "flashing" );
+        }
         note( "Gadget Flash Finished");
     }
     function start( ge ) {
@@ -31,7 +33,11 @@ function flash_gadget( ge ) {
         ops . timer = setTimeout( stop, 900 );
         note( "Gadget Flash Started");
     }
-    start( ge );
+    if ( ge instanceof HTMLElement ) {
+        start( ge );
+    } else {
+        throw new Error( "Expected : Gadget Reference" );
+    }
 }
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
