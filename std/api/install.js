@@ -58,11 +58,52 @@ install.packages = {
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-install.hints = function() {
-    const m = Object.keys( install.packages ).sort();
+install.hints = function( gadget ) {
     const t = ( "Installable Packages" );
-    m . unshift( `〖 ${t} 〗\n` );
-    window . alert( m.join( "\n" ) );
+    const m = Object.keys( install.packages ).sort();
+    if ( gadget instanceof HTMLElement ) {
+        populate( gadget, t, m );
+    } else {
+        m . unshift( `〖 ${t} 〗\n` );
+        window . alert( join( m ) );
+    }
+    function join( o ) {
+        return ( o.join( "\n" ) );
+    }
+    function populate( ge, title, keys ) {
+        const nname = ( ge.nodeName );
+        switch ( nname ) {
+        case "SELECT" : case "DATALIST" :
+            return kids( ge, title, keys, "OPTION" );
+        case "UL" : case "LI" :
+            return kids( ge, title, keys, "LI" );
+        case "TEXTAREA" :
+            return edit( ge, title, keys );
+        case "PRE" :
+            return view( ge, title, keys );
+        };
+        throw new Error( "Not Supported : " + nname );
+    }
+    function node( pe, n, v ) {
+        const ce = document . createElement( n );
+        ce . value       = ( v );
+        ce . textContent = ( v );
+        return ( pe . appendChild( ce ) );
+    }
+    function kids( ge , title , keys, nname ) {
+        ge . title = ( title );
+        ge . innerHTML = "";
+        const add =( v )=> ( node( ge , nname, v ) );
+        keys . forEach( add );
+    }
+    function edit( ge , title , keys ) {
+        ge . title = ( title );
+        ge . value = ( join( keys ) );
+    }
+    function view( ge , title , keys ) {
+        ge . title     = ( title );
+        ge . innerText = ( join( keys ) );
+    }
 };
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
