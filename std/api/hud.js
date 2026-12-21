@@ -438,9 +438,16 @@ hud.stack.reverse = function() {
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-hud.mem = function( o, rex ) {
+hud.mem = function( o, rex, ours=true ) {
     o = ( o || window );
     let m = Object.keys( o ).sort();
+    if ( ours ) {
+        if ( Array.isArray( window.iwm ) ) {
+            m = m.filter(
+                ( k ) => (! iwm.includes( k ) )
+            );
+        }
+    }
     if ( rex = str( rex ) ) {
         rex = new RegExp( rex );
         m = m.filter( ( k ) => ( rex.test( k ) ) );
@@ -480,6 +487,9 @@ hud.message = function( s ) {
     if ( "function" === typeof message ) {
         return message( s );
     };
+    if ( "function" === typeof say ) {
+        return say( s );
+    };
     s = str( s );
     if (! s ) { return; }
     hud.jot( s );
@@ -490,6 +500,57 @@ hud.blurt = function( s ) {
     hud.jot( s );
     window.alert( s );
     return ( s );
+};
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+hud.travel = function( u ) {
+    const a = ( document . createElement( "A" ) );
+    u = str( u || hud.travel.recent );
+    a . target = ( u );
+    a . href   = ( u );
+    a . click();
+};
+
+; hud . travel . recent = (
+    "https://nyteowldave.github.io"
+)
+;
+
+// [ALT]+[N]
+hud.morpheus = function() {
+    const u = "https://nyteowldave.github.io";
+    hud . travel( u );
+};
+
+// [ALT]+[S]
+hud.scripts = function() {
+    const u = "https://script.google.com";
+    hud . travel( u );
+};
+
+// [ALT]+[I]
+hud.cloud = function() {
+    const u = "https://idrive.com/idrive/sync";
+    hud . travel( u );
+};
+
+// [ALT]+[C]
+hud.concept = function() {
+    const u = "https://docs.google.com/";
+    hud . travel( u );
+};
+
+// [ALT]+[V]
+hud.vista = function() {
+    const u = "https://notesvista.com";
+    hud . travel( u );
+};
+
+// [ALT]+[B]
+hud.basic = function() {
+    const u = "https://qbasically.com";
+    hud . travel( u );
 };
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -524,7 +585,6 @@ hud.jyt = function( s ) {
     return ( s );
 };
 
-
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 ( ( ops )=> {
@@ -554,6 +614,11 @@ ops.modkey = function( code ) {
 };
 
 ops.modkey.codes = [ 16, 17, 18, 91, 92 ];
+
+ops.hotkeys = function() {
+    const u = "https://nyteowldave.github.io/notes/hud-hotkeys.html";
+    ops . travel( u );
+};
 
 ops.mine = function( ev ) {
     if ( ev instanceof Event ) {
@@ -614,6 +679,51 @@ function keifer( event ) {
         if ( ch === "K" ) {
             ops.mine( event );
             ops.dir();
+            return;
+        }
+        if ( ch === "J" ) {
+            ops.mine( event );
+            ops.tmp();
+            return;
+        }
+        if ( ch === "H" ) {
+            ops.mine( event );
+            ops.hotkeys();
+            return;
+        }
+        if ( ch === "M" ) {
+            ops.mine( event );
+            ops.mem();
+            return;
+        }
+        if ( ch === "N" ) {
+            ops.mine( event );
+            ops.morpheus();
+            return;
+        }
+        if ( ch === "B" ) {
+            ops.mine( event );
+            ops.basic();
+            return;
+        }
+        if ( ch === "C" ) {
+            ops.mine( event );
+            ops.concept();
+            return;
+        }
+        if ( ch === "I" ) {
+            ops.mine( event );
+            ops.cloud();
+            return;
+        }
+        if ( ch === "S" ) {
+            ops.mine( event );
+            ops.scripts();
+            return;
+        }
+        if ( ch === "V" ) {
+            ops.mine( event );
+            ops.vista();
             return;
         }
         return;
