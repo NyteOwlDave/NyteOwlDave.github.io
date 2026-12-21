@@ -154,7 +154,7 @@ hud.members.list = function( o, le ) {
     return ( le );
 };
 
-hud.members.droplist = function( o, se ) {
+hud.members.droplist = function( o, le ) {
     const add =( k )=> {
         const ce = elx( "OPTION" );
         ce . value = (

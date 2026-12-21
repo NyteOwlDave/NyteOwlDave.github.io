@@ -95,32 +95,165 @@ document . title = "HUD Hotkeys";
 
 ----------------------------------------------------------------
 
-# Candidates
+# Future Candidates
 
-- Raindrop
-- Tick-Tick
-- Tiny CC
-- Idea Flip
-- Simple Mind Map
-- Free To-Do List
-- Google Keep
-- Google Voice
-- Google Search
-- Google Notebooks
-- Gemini
-- Math Jax Editor
-- Multiverse
-- Athena
-- Casper
-- Dorothy
-- Snoopy's Dog House
-- Thalia
-- Venus
-- P5 Sketches
-- Code Pen
-- Git Hub
-- Emokeys
-- Compart Unicode
-- MS Apps
+- [ ] Idea Flip
+- [ ] Simple Mind Map
+- [ ] Google Keep
+- [ ] Google Search
+- [ ] Snoopy's Dog House
+- [ ] Venus
+- [ ] Thalia
+- [ ] Code Pen
+- [ ] Git Hub
+- [ ] MS Apps
 
 ----------------------------------------------------------------
+
+# Proposed Hotkeys
+
+| Name | Action Taken |
+|------|--------------------------|
+|  ~   | Toggle Drive Letter Mode |
+
+----------------------------------------------------------------
+
+# Proposed Drive Letter Actions
+
+| Name | Action Taken |
+|------|--------------------------|
+|  A   | Visit Multiverse         |
+|  B   | Visit BASIC Editor       |
+|  C   | Visit Concepts           |
+|  D   | Visit Dorothy            |
+|  E   | Visit Emokeys            |
+|  F   | Visit Casper             |
+|  G   | Visit Gemini             |
+|  H   | Visit Hotkeys            |
+|  I   | Visit I-Drive            |
+|  J   | Visit JS Info            |
+|  K   | Visit Google Keep        |
+|  L   | Visit Tiny CC            |
+|  M   | Visit MDN                |
+|  N   | Visit Google Notebooks   |
+|  O   | Visit Keycodes           |
+|  P   | Visit P5 Sketches        |
+|  Q   | Visit SQLite             |
+|  R   | Visit Raindrop           |
+|  S   | Visit Google Sites       |
+|  T   | Visit Tick-Tick          |
+|  U   | Visit Unicode Compart    |
+|  V   | Visit Google Voice       |
+|  W   | Visit Athena             |
+|  X   | Visit Math Jax Editor    |
+|  Y   | Visit Morpheus           |
+|  Z   | Visit Zeddicus           |
+
+----------------------------------------------------------------
+
+# Addresses
+
+| Name | Place              | Address   |
+|------|--------------------|-----------|
+|  A   | Multiverse         | <input /> |
+|  B   | BASIC Editor       | <input /> |
+|  C   | Concepts           | <input /> |
+|  D   | Dorothy            | <input /> |
+|  E   | Emokeys            | <input /> |
+|  F   | Casper             | <input /> |
+|  G   | Gemini             | <input /> |
+|  H   | Hotkeys            | <input /> |
+|  I   | I-Drive            | <input /> |
+|  J   | JS Info            | <input /> |
+|  K   | Google Keep        | <input /> |
+|  L   | Tiny CC            | <input /> |
+|  M   | MDN                | <input /> |
+|  N   | Google Notebooks   | <input /> |
+|  O   | Keycodes           | <input /> |
+|  P   | P5 Sketches        | <input /> |
+|  Q   | SQLite             | <input /> |
+|  R   | Raindrop           | <input /> |
+|  S   | Google Sites       | <input /> |
+|  T   | Tick-Tick          | <input /> |
+|  U   | Unicode Compart    | <input /> |
+|  V   | Google Voice       | <input /> |
+|  W   | Athena             | <input /> |
+|  X   | Math Jax Editor    | <input /> |
+|  Y   | Morpheus           | <input /> |
+|  Z   | Zeddicus           | <input /> |
+
+----------------------------------------------------------------
+
+<script>
+function AddressTable() {}
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+<script>
+; ( ( ops ) => {
+
+function _todo_ (s )
+    alert( "TODO : " + s );
+}
+
+function read () {
+    _todo_( "read()" )
+}
+function write() {
+    _todo_( "write()" )
+}
+
+function persist() {
+    _todo_( "persist()" )
+}
+function recover() {
+    _todo_( "recover()" )
+}
+
+function save() {
+    _todo_( "save()" )
+}
+function open() {
+    _todo_( "open()" )
+}
+
+function edit() {
+    _todo_( "edit()" )
+}
+
+function list() {
+    _todo_( "list()" )
+}
+
+function json() {
+    _todo_( "json()" )
+}
+
+function inputs() {
+    const d = ( document );
+    const q = "TD INPUT";
+    const m = Array.from(
+        d querySelectorAll( q )
+    );
+    return ( m );
+}
+
+ops.inputs  = ( persist );
+ops.persist = ( persist );
+ops.recover = ( recover );
+ops.read    = ( read    );
+ops.write   = ( write   );
+ops.save    = ( save    );
+ops.open    = ( open    );
+ops.edit    = ( edit    );
+ops.list    = ( list    );
+ops.json    = ( json    );
+
+} )
+( AddressTable )
+;
+</script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
