@@ -740,6 +740,7 @@ function init() {
     const st = ed.style;
     st.tabSize = "4";
     ed.spellcheck = false;
+    console . debug( "Initialized HUD Editor : " + ed.id );
 };
 
 ops.editor.init = init;
@@ -765,7 +766,34 @@ hud.wop =( u )=> ( window.open( u, u ) );
 
 hud.members.added = [
   "hud.recover.hash"
+, "hud.morpheus"
+, "hud.scripts"
+, "hud.cloud"
+, "hud.hotkeys"
+, "hud.basic"
+, "hud.vista"
+, "hud.concept"
+, "hud.travel"
+, "hud.emergency"
 ];
+
+hud.members.updated = "2026-DEC-22";
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+hud.emergency = function() {
+    hud.memo.hide();
+    const ed = hud.editor();
+    const value = ed.value;
+    const memo  = ed.memo;
+    const title = ( ed.title || "HUD Editor" );
+    const man   = { title, value, memo };
+    const v = JSON.stringify( man, null, 2 );
+    const k = "(( EMERGENCY HUD DUMP ))";
+    const s = localStorage;
+    s . setItem( k, v );
+    console . warn( k );
+};
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
@@ -775,3 +803,15 @@ hud.members.added = [
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
+/*
+
+# Handy Links
+
+- https://github.com/NyteOwlDave/
+- https://github.com/NyteOwlDave/NyteOwlDave.github.io/actions
+- https://github.com/NyteOwlDave/NyteOwlDave.github.io/
+- https://github.com/NyteOwlDave?tab=repositories
+- https://nyteowldave.github.io/
+- https://nyteowldave.github.io/dot/hud-app.html
+
+*/
