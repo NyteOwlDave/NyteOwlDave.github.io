@@ -184,6 +184,19 @@ document . title = "HUD Hotkeys";
 
 ----------------------------------------------------------------
 
+# Improve Me
+
+- [ ] Thunder HUD Header & Footer ( Arwen Examples )
+- [ ] Finish AddressTable Component ( embedded )
+
+----------------------------------------------------------------
+
+<!-- [ Add Thunder HUD !!! ] -->
+<header></header>
+<footer></footer>
+
+----------------------------------------------------------------
+
 <script>
 function AddressTable() {}
 </script>
@@ -193,11 +206,11 @@ function AddressTable() {}
 <script>
 ; ( ( ops ) => {
 
-function _todo_ (s )
+function _todo_( s ) {
     alert( "TODO : " + s );
 }
 
-function read () {
+function read() {
     _todo_( "read()" )
 }
 function write() {
@@ -254,6 +267,8 @@ ops.json    = ( json    );
 ( AddressTable )
 ;
 </script>
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
 <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
