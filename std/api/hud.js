@@ -783,15 +783,16 @@ hud.members.updated = "2026-DEC-22";
 
 hud.emergency = function() {
     hud.memo.hide();
+    const txt =( s )=> String( s || "" );
+    const jsn =( o )=> JSON.stringify( o, null, 2 );
     const ed = hud.editor();
-    const value = ed.value;
-    const memo  = ed.memo;
     const title = ( ed.title || "HUD Editor" );
+    const value = txt( ed.value );
+    const memo  = txt( ed.memo  );
     const man   = { title, value, memo };
-    const v = JSON.stringify( man, null, 2 );
     const k = "(( EMERGENCY HUD DUMP ))";
     const s = localStorage;
-    s . setItem( k, v );
+    s . setItem( k, jsn( man ) );
     console . warn( k );
 };
 
