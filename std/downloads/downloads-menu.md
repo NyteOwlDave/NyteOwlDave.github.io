@@ -219,7 +219,7 @@ function refresh_downloads() {
         alert( e );
     }
     try {
-        fetch( "file.list" )
+        fetch( "downloads.list" )
         . then  ( rsp => rsp.text() )
         . then  ( accept )
         . catch ( reject );
