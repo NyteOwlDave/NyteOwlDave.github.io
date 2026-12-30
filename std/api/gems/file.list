@@ -1,10 +1,13 @@
+add-hud-button.js
 cls-again.js
 editables.js
 empty
+explore.list
 file.list
 folder.list
 gem.png
 houdini.js
+install-indicator.js
 interpreter-lite.js
 jade.js
 modules.php
